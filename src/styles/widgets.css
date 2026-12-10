@@ -1,0 +1,1169 @@
+/* Better INFO page views. Same chrome as drewdettmer.com/courses: neutral ink, hairlines, no card shadows.
+   Color only carries meaning (course swatches and status text). */
+
+.bi-root {
+  max-width: 82rem;
+  margin: 0 auto;
+  font-family: var(--bi-font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--bi-text);
+  text-align: left;
+}
+
+/* OBU wraps some pages in centered containers and cells. */
+.bi-root td,
+.bi-root th {
+  text-align: left;
+}
+
+.bi-root td.num,
+.bi-root th.num {
+  text-align: right;
+}
+
+.bi-root ::selection {
+  background: var(--bi-selection);
+}
+
+.bi-root h1,
+.bi-root h2,
+.bi-root h3 {
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.bi-root a {
+  color: var(--bi-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.bi-root a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.bi-root :focus-visible {
+  outline: 2px solid var(--bi-link);
+  outline-offset: 2px;
+}
+
+.bi-muted {
+  color: var(--bi-muted);
+}
+
+.bi-small {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.bi-strong {
+  font-weight: 600;
+}
+
+.bi-nowrap {
+  white-space: nowrap;
+}
+
+.bi-mono {
+  font-family: var(--bi-font-mono);
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- page header */
+
+.bi-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.bi-page-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: var(--bi-text);
+}
+
+.bi-page-sub {
+  margin: 0.25rem 0 0;
+  color: var(--bi-muted);
+}
+
+.bi-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.bi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bi-line);
+  border-radius: 8px;
+  background: var(--bi-card);
+  color: var(--bi-text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bi-btn:hover {
+  border-color: var(--bi-muted);
+}
+
+.bi-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.bi-btn-primary {
+  background: var(--bi-text);
+  border-color: var(--bi-text);
+  color: var(--bi-card);
+}
+
+.bi-btn-primary:hover {
+  border-color: var(--bi-text);
+}
+
+.bi-btn-sm {
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+}
+
+/* Quiet action: transparent muted text, soft on hover. */
+.bi-btn-ghost,
+.bi-btn-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--bi-muted);
+}
+
+.bi-btn-ghost:hover,
+.bi-btn-quiet:hover {
+  border-color: transparent;
+  background: var(--bi-soft);
+  color: var(--bi-text);
+}
+
+.bi-btn-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bi-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- cards (planner .sheet) */
+
+.bi-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--bi-line);
+  border-radius: 12px;
+  background: var(--bi-card);
+}
+
+.bi-card + .bi-card {
+  margin-top: 1.25rem;
+}
+
+.bi-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--bi-text);
+}
+
+.bi-card-title > :not(:first-child) {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.bi-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+
+.bi-grid-2 > .bi-card + .bi-card,
+.bi-stack > .bi-card + .bi-card {
+  margin-top: 0;
+}
+
+.bi-stack {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- metric strip */
+
+/* One hairline box split into cells, not four floating KPI cards. */
+.bi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--bi-line);
+  border-radius: 12px;
+  background: var(--bi-card);
+  overflow: hidden;
+}
+
+.bi-grid-4 > .bi-card,
+.bi-grid-4 > .bi-metric {
+  margin: 0;
+  padding: 0.875rem 1.25rem 1rem;
+  border: 0;
+  border-left: 1px solid var(--bi-line);
+  border-radius: 0;
+  background: none;
+}
+
+.bi-grid-4 > :first-child {
+  border-left: 0;
+}
+
+button.bi-metric,
+.bi-grid-4 > [role='link'] {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.bi-metric:hover,
+.bi-grid-4 > [role='link']:hover {
+  background: var(--bi-soft);
+}
+
+.bi-stat-label {
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.bi-stat-value {
+  margin-top: 0.125rem;
+  color: var(--bi-text);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.bi-stat-meta {
+  margin-top: 0.25rem;
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- plain-text states (planner .need-state) */
+
+.bi-pill,
+.bi-state {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bi-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+
+.bi-pill-success,
+.bi-state.ok {
+  color: var(--bi-ok);
+}
+
+.bi-pill-warning,
+.bi-state.warn {
+  color: var(--bi-warn);
+}
+
+.bi-pill-danger,
+.bi-state.bad {
+  color: var(--bi-miss);
+}
+
+.bi-pill-info,
+.bi-pill-brand,
+.bi-state.plan {
+  color: var(--bi-plan);
+}
+
+.bi-pill-neutral {
+  color: var(--bi-muted);
+}
+
+.bi-ok {
+  color: var(--bi-ok);
+}
+
+.bi-warn {
+  color: var(--bi-warn);
+}
+
+.bi-bad {
+  color: var(--bi-miss);
+}
+
+/* ---------------------------------------------------------------- progress */
+
+.bi-progress-track {
+  height: 6px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bi-soft);
+}
+
+.bi-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bi-text);
+}
+
+/* ---------------------------------------------------------------- tabs (planner .side-tabs) */
+
+.bi-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.bi-tab {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--bi-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bi-tab:hover {
+  color: var(--bi-text);
+}
+
+.bi-tab.is-active {
+  color: var(--bi-text);
+  box-shadow: inset 0 -2px 0 var(--bi-text);
+}
+
+/* ---------------------------------------------------------------- callout (planner .schedule-validation) */
+
+.bi-callout {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--bi-ok);
+  background: var(--bi-soft);
+}
+
+.bi-callout[data-tone='warn'] {
+  border-color: var(--bi-warn);
+}
+
+.bi-callout[data-tone='bad'] {
+  border-color: var(--bi-miss);
+}
+
+.bi-callout[data-tone='plan'] {
+  border-color: var(--bi-plan);
+}
+
+.bi-callout p {
+  margin: 0.25rem 0 0;
+}
+
+.bi-callout p:first-child {
+  margin-top: 0;
+}
+
+.bi-empty {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--bi-line);
+  border-radius: 10px;
+  color: var(--bi-muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- weekly calendar (planner .cal-grid) */
+
+.bi-calendar {
+  min-width: 0;
+}
+
+.bi-cal-grid {
+  display: grid;
+  grid-template-columns: 3rem repeat(var(--days, 5), minmax(0, 1fr));
+  border: 1px solid var(--bi-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bi-card);
+}
+
+.bi-cal-head {
+  height: 2rem;
+  padding: 0.25rem;
+  border-bottom: 1px solid var(--bi-line);
+  background: var(--bi-soft);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.bi-cal-day {
+  min-width: 0;
+  border-left: 1px solid var(--bi-line);
+}
+
+.bi-cal-body {
+  position: relative;
+}
+
+.bi-cal-hour {
+  position: absolute;
+  right: 0.25rem;
+  color: var(--bi-muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.bi-cal-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--bi-grid-line);
+}
+
+.bi-ev {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 24px;
+  padding: 2px 4px;
+  border: 1.5px solid var(--sw-ink, var(--bi-muted));
+  border-radius: 5px;
+  background: var(--sw-fill, var(--bi-soft));
+  color: var(--sw-ink, var(--bi-text));
+  font-size: 0.75rem;
+  line-height: 1.25;
+  overflow: hidden;
+}
+
+.bi-ev-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.bi-ev b {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bi-ev-time {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
+.bi-ev-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 1);
+  line-clamp: var(--lines, 1);
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.bi-ev-remove {
+  margin-left: auto;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.bi-ev-remove:hover {
+  opacity: 1;
+}
+
+.bi-ev.chapel {
+  align-items: center;
+  justify-content: center;
+  border-color: var(--bi-chapel-line);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--bi-chapel-a),
+    var(--bi-chapel-a) 5px,
+    var(--bi-chapel-b) 5px,
+    var(--bi-chapel-b) 10px
+  );
+  color: var(--bi-chapel-ink);
+}
+
+.bi-ev.conflict {
+  outline: 2.5px dashed var(--bi-miss);
+  outline-offset: -1px;
+}
+
+.bi-ev.narrow .bi-ev-top {
+  display: block;
+}
+
+.bi-ev.narrow b {
+  display: block;
+  white-space: normal;
+  line-height: 1.15;
+}
+
+.bi-ev.narrow .bi-ev-remove {
+  display: none;
+}
+
+.bi-cal-note {
+  margin: 0.5rem 0 0;
+}
+
+/* ---------------------------------------------------------------- tables (planner .sheet-table) */
+
+.bi-table-wrap {
+  position: relative; /* keeps .bi-sr labels inside the scroll box */
+  overflow-x: auto;
+}
+
+.bi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.bi-table th {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--bi-line);
+  color: var(--bi-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.bi-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--bi-line);
+  vertical-align: top;
+}
+
+.bi-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bi-table tfoot td {
+  border-top: 1px solid var(--bi-line);
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+.bi-table .num,
+.bi-table th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bi-table .sw {
+  width: 1.5rem;
+  padding-right: 0;
+}
+
+.bi-cell-sub {
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- definition rows (campus info, finance) */
+
+.bi-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+}
+
+.bi-facts > div {
+  min-width: 0;
+}
+
+.bi-facts dt {
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+}
+
+.bi-facts dd {
+  margin: 0.125rem 0 0;
+  font-weight: 500;
+}
+
+.bi-facts .wide {
+  grid-column: 1 / -1;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bi-line);
+}
+
+.bi-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ---------------------------------------------------------------- link list (campus tools) */
+
+.bi-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bi-dock-tile {
+  display: block;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bi-line);
+  color: var(--bi-text) !important;
+  text-decoration: none !important;
+}
+
+.bi-dock-tile:hover .bi-dock-label {
+  color: var(--bi-link);
+  text-decoration: underline;
+}
+
+.bi-dock-label {
+  display: block;
+  font-weight: 500;
+}
+
+.bi-dock-desc {
+  display: block;
+  overflow: hidden;
+  color: var(--bi-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- notices */
+
+.bi-notices {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bi-notices li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.bi-notices li:last-child {
+  border-bottom: 0;
+}
+
+.bi-notices .kind {
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- inputs */
+
+.bi-input,
+.bi-select-sm {
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--bi-line);
+  border-radius: 8px;
+  background: var(--bi-card);
+  color: var(--bi-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.bi-select-sm {
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.bi-input::placeholder {
+  color: var(--bi-muted);
+}
+
+/* ---------------------------------------------------------------- course listing toolbar */
+
+.bi-cs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bi-line);
+  border-radius: 12px;
+  background: var(--bi-card);
+  font-family: var(--bi-font-sans);
+  font-size: 0.875rem;
+  color: var(--bi-text);
+}
+
+/* Filter toggles: outlined when off, ink outline when on. */
+.bi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--bi-line);
+  border-radius: 8px;
+  background: var(--bi-card);
+  color: var(--bi-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.bi-chip:hover {
+  border-color: var(--bi-muted);
+  color: var(--bi-text);
+}
+
+.bi-chip.is-active {
+  border-color: var(--bi-text);
+  background: var(--bi-soft);
+  color: var(--bi-text);
+}
+
+/* ---------------------------------------------------------------- narrow screens */
+
+@media (max-width: 1040px) {
+  .bi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bi-grid-4 > :nth-child(3) {
+    border-left: 0;
+  }
+
+  .bi-grid-4 > :nth-child(n + 3) {
+    border-top: 1px solid var(--bi-line);
+  }
+
+  .bi-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bi-page-title {
+    font-size: 1.5rem;
+  }
+
+  .bi-card {
+    padding: 1rem;
+  }
+
+  .bi-facts,
+  .bi-dock-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bi-notices li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bi-calendar {
+    overflow-x: auto;
+  }
+
+  .bi-cal-grid {
+    grid-template-columns: 2.5rem repeat(var(--days, 5), minmax(3.5rem, 1fr));
+    min-width: max-content;
+  }
+
+  .bi-ev-time,
+  .bi-ev-title {
+    display: none;
+  }
+
+  .bi-ev-top {
+    display: block;
+  }
+
+  .bi-ev b {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+
+@media print {
+  .bi-no-print {
+    display: none !important;
+  }
+
+  .bi-card,
+  .bi-grid-4 {
+    break-inside: avoid;
+  }
+}
+
+/* ---------------------------------------------------------------- grades and transcript */
+
+.bi-page-tabs {
+  display: flex;
+  margin-bottom: 1.25rem;
+}
+
+.bi-projection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--bi-plan);
+  background: var(--bi-soft);
+}
+
+.bi-projection dt {
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+}
+
+.bi-projection dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.bi-gpa-chart {
+  display: block;
+  width: 100%;
+  height: 10rem;
+}
+
+.bi-chart-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--bi-muted);
+}
+
+.bi-key-solid,
+.bi-key-dash {
+  display: inline-block;
+  width: 1.25rem;
+  margin-left: 0.5rem;
+  border-top: 2px solid var(--bi-text);
+}
+
+.bi-key-dash {
+  border-top: 1.5px dashed var(--bi-muted);
+}
+
+.bi-term-inst {
+  margin-left: 0.25rem;
+  font-size: 0.8125rem;
+}
+
+/* ---------------------------------------------------------------- schedule */
+
+.bi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.bi-sched-cal {
+  margin-top: 1.25rem;
+}
+
+.bi-sched-foot {
+  margin: 0.75rem 0 0;
+}
+
+.bi-sched-table .bi-swatch {
+  margin-top: 0.125rem;
+}
+
+.bi-legacy-reveal {
+  margin: 1.25rem 0 0;
+}
+
+.bi-root > .bi-card + .bi-card,
+.bi-root > .bi-tabs + .bi-card {
+  margin-top: 1.25rem;
+}
+
+.bi-grid-even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bi-grid-4.bi-grid-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bi-grid-4.bi-grid-pair > :nth-child(n) {
+  border-top: 0;
+}
+
+.bi-grid-4.bi-grid-pair > :nth-child(2) {
+  border-left: 1px solid var(--bi-line);
+}
+
+.bi-grow {
+  flex: 1 1 14rem;
+  min-width: 12rem;
+}
+
+@media (max-width: 1040px) {
+  .bi-grid-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- course listing */
+
+.bi-cs-root {
+  margin-bottom: 0.875rem;
+}
+
+.bi-cs-label {
+  font-weight: 500;
+}
+
+.bi-cs-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.bi-cs-card {
+  margin-bottom: 0.75rem;
+}
+
+/* OBU's stylesheets set fonts and sizes on bare table cells, inputs, and headings. */
+.bi-root table,
+.bi-root th,
+.bi-root td,
+.bi-root input,
+.bi-root select,
+.bi-root button,
+.bi-root code {
+  font-family: var(--bi-font-sans);
+  letter-spacing: 0;
+}
+
+.bi-root td,
+.bi-root th {
+  line-height: 1.4;
+}
+
+.bi-root td {
+  font-size: 0.875rem;
+  color: var(--bi-text);
+}
+
+.bi-root .bi-cell-sub,
+.bi-root td .bi-cell-sub {
+  font-size: 0.8125rem;
+  color: var(--bi-muted);
+}
+
+/* ---------------------------------------------------------------- profile, PO box & portal sheet views */
+
+.bi-dl {
+  margin: 0;
+  display: grid;
+}
+
+.bi-dl-row {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.bi-dl-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.bi-dl-row:first-child {
+  padding-top: 0;
+}
+
+.bi-dl-row dt {
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.bi-dl-row dd {
+  margin: 0;
+  color: var(--bi-text);
+  overflow-wrap: anywhere;
+}
+
+.bi-pobox-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.625rem;
+}
+
+.bi-pobox-steps li {
+  line-height: 1.45;
+}
+
+.bi-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.bi-check-label input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.bi-portal-header-wrap {
+  margin-bottom: 1rem;
+}
+
+.bi-portal-form-note {
+  padding: 0.625rem 0.875rem;
+  border-left: 3px solid var(--bi-line);
+  background: var(--bi-soft);
+  color: var(--bi-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 640px) {
+  .bi-dl-row {
+    grid-template-columns: 1fr;
+    gap: 0.125rem;
+  }
+}
+
+/* ---------------------------------------------------------------- work study hours */
+
+.bi-ws-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.bi-ws-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+
+.bi-ws-form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.bi-ws-field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--bi-muted);
+}
+
+.bi-ws-submit-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}

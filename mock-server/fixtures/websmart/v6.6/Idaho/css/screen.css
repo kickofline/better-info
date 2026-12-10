@@ -1,0 +1,133 @@
+body, h1-h6, table, tr, td, input, submit, button, textarea, select  {font-family: Verdana, Arial, Sans-serif;}  
+body, table, tr, td { font-size:10px;}
+a img { border: none; }
+
+#headline {  }
+
+#logo { float: left; width: 86px; height: 60px; background-image: url(../images/pagelogo.gif); background-position: left; } 
+#title { padding-top:26px; padding-bottom: 10px; font-size:26px; font-family: Georgia, "Times New Roman"; color:#482987;}
+#divider { 	margin-bottom: 10px; }
+#navtop { margin-bottom: 10px; }
+#navbottom { margin-top: 10px;}
+
+#contents { margin-left: 10px; margin-right: 10px; }
+#contents table { border-collapse: collapse; }
+#contents td.text { font-weight: normal; }
+#contents td.label { font-weight: normal; padding-right: 5px; }
+#contents td.alpha {text-align: left;}
+#contents td.numeric, #contents td.right   { text-align: right;}
+
+#contents table.keys, #contents table.keys td { border: none; }
+
+#contents table.mainlist  td, #contents table.mainlist th { border: 1px solid #EAE9E1; }
+#contents table.mainlist td.htext, #contents table.mainlist th {color: black; font-weight: bold; text-align: center;}
+#contents table.mainlist a { 	color: black; }
+#contents table.mainlist tr { color:#666666; vertical-align: top; }
+#contents table.mainlist tr.altcol1 {background-color: #DCDCDC;  }
+#contents table.mainlist  tr.altcol2 {background-color: #ccc3dd;}
+#contents table.mainlist table.actions, #contents table.mainlist table.actions td { border: none; }
+
+.subhdg { margin-top: 15px; border-top: 2px outset #ECE9D8; font-weight:bold;} 
+.subtext { text-align: right; padding-bottom: 5px;} 
+.searchbox {font-size: 10px; color:#666666; }
+.navbutton { margin-left: 15px; }
+
+.breakhead { margin-top: 5px; color: #076CA3; font-size: 12px; font-weight: bold; }
+
+#listtopcontrol {
+	margin-bottom: 10px; 
+	margin-left: 0px;
+	text-align: center;
+	width: 300px;
+	position: relative;  left: -22px;
+}
+
+#listbottomcontrol {
+	margin-top: 10px; 
+	margin-left: 0px;
+	text-align: center;
+	width: 300px;
+	position: relative;  left: -22px;
+}
+
+#listtopcontrol, #listbottomcontrol { text-align: center; }
+
+a.prevlink, a.nextlink, a.addlink { color:#482987; }
+a.prevlink {
+	background-image: url(../images/arrow_left.gif); 
+	background-repeat: no-repeat;
+	height: 15px; 
+	padding-left: 20px; 
+	margin-right: 10px; 	
+}
+
+a.prevlink:hover  {
+	background-image: url(../images/arrow_left_hover.gif); 
+}
+
+a.nextlink {
+	background-image: url(../images/arrow_right.gif); 
+	background-repeat: no-repeat;
+	background-position: right;
+	height: 15px; 
+	padding-right: 20px; 
+	margin-left: 10px;
+	
+}
+a.nextlink:hover  {
+	background-image: url(../images/arrow_right_hover.gif); 
+}
+
+a.addlink {
+	background-image: url(../images/add.gif); 
+	background-repeat: no-repeat;
+	height: 15px; 
+	padding-left: 20px; 
+	margin-left: 5px;
+	margin-right: 5px; 
+}
+a.addlink:hover  {
+	background-image: url(../images/add_hover.gif); 
+}
+
+.nondisp {
+	visibility: hidden; 
+}
+
+input, textarea, button  {
+border: #26a solid 1px;
+text-indent: 2px;
+}
+
+input, textarea, select, button {
+	 font-size: 11px;
+}
+
+input.disabled {
+	border: none; 
+}
+
+/* Turn off list bullets  -- Melinda Fowler*/
+.nobullet  { list-style-type: none; }
+/* Turn off list bullets */
+ul.mktree  li { list-style: none; } 
+/* Control how "spaced out" the tree is */
+ul.mktree, ul.mktree ul , ul.mktree li { margin-left:10px; padding:0px; }
+/* Provide space for our own "bullet" inside the LI */
+ul.mktree  li           .bullet { padding-left: 15px; }
+/* Show "bullets" in the links, depending on the class of the LI that the link's in */
+ul.mktree  li.liOpen    .bullet { cursor: pointer; background: url(/websmart/clover/v1/tpli/minus.gif)  center left no-repeat; }
+ul.mktree  li.liClosed  .bullet { cursor: pointer; background: url(/websmart/clover/v1/tpli/plus.gif)   center left no-repeat; }
+ul.mktree  li.liBullet  .bullet { cursor: default; background: none; }
+/* Sublists are visible or not based on class of parent LI */
+ul.mktree  li.liOpen    ul { display: block; }
+ul.mktree  li.liClosed  ul { display: none; }
+/* Format menu items differently depending on what level of the tree they are in */
+/* Change all to 12pt otherwise they get too small*/
+ul.mktree  li { font-size: 12pt; }
+/*ul.mktree  li ul li { font-size: 10pt; }*/
+ul.mktree  li ul li { font-size: 12pt; }
+/*ul.mktree  li ul li ul li { font-size: 8pt; }*/
+ul.mktree  li ul li ul li { font-size: 12pt; }
+/*ul.mktree  li ul li ul li ul li { font-size: 6pt; }*/
+ul.mktree  li ul li ul li ul li { font-size: 12pt; }

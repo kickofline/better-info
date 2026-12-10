@@ -1,0 +1,125 @@
+/* Tokens copied from drewdettmer.com/courses (obu-course-planner global.css + courses.css).
+   Prefixed with --bi- so they never collide with OBU's own stylesheet. */
+
+:root {
+  --bi-font-sans: 'Public Sans', Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --bi-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bi-background: #fafafa;
+  --bi-card: #ffffff;
+  --bi-soft: #f1f3f4;
+  --bi-line: #dedede;
+  --bi-text: #202124;
+  --bi-muted: #62656a;
+  --bi-link: #174ea6;
+  --bi-ok: #17733f;
+  --bi-plan: #174ea6;
+  --bi-miss: #a52834;
+  --bi-warn: #8a5a00;
+  --bi-grid-line: #eeeeee;
+  --bi-selection: #dbe8ff;
+
+  --bi-radius-sm: 6px;
+  --bi-radius: 8px;
+  --bi-radius-lg: 12px;
+  /* Only floating layers (menus, palette, dialogs) get a shadow. */
+  --bi-shadow-float: 0 8px 28px rgb(0 0 0 / 12%);
+
+  /* Chapel block hatch */
+  --bi-chapel-a: #f1f1f1;
+  --bi-chapel-b: #e4e4e4;
+  --bi-chapel-line: #999999;
+  --bi-chapel-ink: #444444;
+
+  /* Older names, kept so every rule reads from the same palette. */
+  --bi-bg: var(--bi-background);
+  --bi-surface: var(--bi-card);
+  --bi-surface-subtle: var(--bi-soft);
+  --bi-surface-hover: var(--bi-soft);
+  --bi-border: var(--bi-line);
+  --bi-border-strong: var(--bi-line);
+  --bi-text-muted: var(--bi-muted);
+  --bi-text-faint: var(--bi-muted);
+  --bi-success: var(--bi-ok);
+  --bi-warning: var(--bi-warn);
+  --bi-danger: var(--bi-miss);
+  --bi-info: var(--bi-plan);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-bi-theme='dark'] {
+  --bi-background: #121316;
+  --bi-card: #191b1f;
+  --bi-soft: #23262c;
+  --bi-line: #2f333c;
+  --bi-text: #eceef2;
+  --bi-muted: #989ea8;
+  --bi-link: #7ab0ff;
+  --bi-ok: #4cc38a;
+  --bi-plan: #7ab0ff;
+  --bi-miss: #e87a85;
+  --bi-warn: #e3aa3f;
+  --bi-grid-line: #23262c;
+  --bi-selection: #23406e;
+  --bi-shadow-float: 0 8px 28px rgb(0 0 0 / 45%);
+
+  --bi-chapel-a: #23262c;
+  --bi-chapel-b: #2b2f36;
+  --bi-chapel-line: #5a606b;
+  --bi-chapel-ink: #c3c7cf;
+
+  color-scheme: dark;
+}
+
+/* Course colors: the planner's 12 (fill, ink) pairs. Set --sw-fill / --sw-ink on any element. */
+.bi-sw-0 { --sw-fill: #cfe2ff; --sw-ink: #0a4fb5; }
+.bi-sw-1 { --sw-fill: #d1f2d9; --sw-ink: #17733f; }
+.bi-sw-2 { --sw-fill: #ffe1b8; --sw-ink: #b35c00; }
+.bi-sw-3 { --sw-fill: #f8d4d8; --sw-ink: #a52834; }
+.bi-sw-4 { --sw-fill: #e4dbf5; --sw-ink: #5b3aa8; }
+.bi-sw-5 { --sw-fill: #cff0f5; --sw-ink: #0b6676; }
+.bi-sw-6 { --sw-fill: #fff1b3; --sw-ink: #8a6800; }
+.bi-sw-7 { --sw-fill: #f6d3e5; --sw-ink: #962051; }
+.bi-sw-8 { --sw-fill: #dde3ff; --sw-ink: #2f45b0; }
+.bi-sw-9 { --sw-fill: #d8f5d0; --sw-ink: #2c7a1f; }
+.bi-sw-10 { --sw-fill: #ffd8c2; --sw-ink: #c2410c; }
+.bi-sw-11 { --sw-fill: #e6e6e6; --sw-ink: #444444; }
+
+/* Dark mode flips each pair: a dim tint of the ink as fill, the pastel as ink. */
+html[data-bi-theme='dark'] .bi-sw-0 { --sw-fill: color-mix(in srgb, #0a4fb5 34%, #191b1f); --sw-ink: #cfe2ff; }
+html[data-bi-theme='dark'] .bi-sw-1 { --sw-fill: color-mix(in srgb, #17733f 34%, #191b1f); --sw-ink: #d1f2d9; }
+html[data-bi-theme='dark'] .bi-sw-2 { --sw-fill: color-mix(in srgb, #b35c00 34%, #191b1f); --sw-ink: #ffe1b8; }
+html[data-bi-theme='dark'] .bi-sw-3 { --sw-fill: color-mix(in srgb, #a52834 34%, #191b1f); --sw-ink: #f8d4d8; }
+html[data-bi-theme='dark'] .bi-sw-4 { --sw-fill: color-mix(in srgb, #5b3aa8 34%, #191b1f); --sw-ink: #e4dbf5; }
+html[data-bi-theme='dark'] .bi-sw-5 { --sw-fill: color-mix(in srgb, #0b6676 34%, #191b1f); --sw-ink: #cff0f5; }
+html[data-bi-theme='dark'] .bi-sw-6 { --sw-fill: color-mix(in srgb, #8a6800 34%, #191b1f); --sw-ink: #fff1b3; }
+html[data-bi-theme='dark'] .bi-sw-7 { --sw-fill: color-mix(in srgb, #962051 34%, #191b1f); --sw-ink: #f6d3e5; }
+html[data-bi-theme='dark'] .bi-sw-8 { --sw-fill: color-mix(in srgb, #2f45b0 34%, #191b1f); --sw-ink: #dde3ff; }
+html[data-bi-theme='dark'] .bi-sw-9 { --sw-fill: color-mix(in srgb, #2c7a1f 34%, #191b1f); --sw-ink: #d8f5d0; }
+html[data-bi-theme='dark'] .bi-sw-10 { --sw-fill: color-mix(in srgb, #c2410c 34%, #191b1f); --sw-ink: #ffd8c2; }
+html[data-bi-theme='dark'] .bi-sw-11 { --sw-fill: color-mix(in srgb, #444444 50%, #191b1f); --sw-ink: #e6e6e6; }
+
+/* 1rem course swatch, as in the planner's worksheet table. */
+.bi-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--sw-ink, var(--bi-muted));
+  border-radius: 4px;
+  background: var(--sw-fill, var(--bi-soft));
+  vertical-align: -0.15em;
+}
+
+html[data-bi-privacy='true'] .bi-sensitive {
+  filter: blur(6px);
+  transition: filter 0.15s ease;
+  user-select: none;
+}
+
+html[data-bi-privacy='true'] .bi-sensitive:hover {
+  filter: blur(0);
+}
